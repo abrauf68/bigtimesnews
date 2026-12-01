@@ -11,7 +11,7 @@
 @else
     <link rel="canonical" href="{{ url()->current() }}" />
 @endif
-<meta name="robots" content="index, follow">
+<meta name="robots" content="@yield('robots', 'index, follow')">
 <link rel="sitemap" type="application/xml" href="{{ route('sitemap.index') }}" />
 <link rel="alternate" type="application/rss+xml" title="{{ \App\Helpers\Helper::getCompanyName() }} RSS feed" href="{{ route('frontend.feed') }}" />
 

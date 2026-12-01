@@ -315,6 +315,20 @@ Route::name('frontend.')->group(function () {
     Route::get('/news/{category}/{post}', [FrontendHomeController::class, 'postDetail'])->name('news.show');
     Route::post('/newsletter/store', [FrontendHomeController::class, 'newsletterStore'])->name('newsletter.store');
 
+    // Sports: live scores, standings, schedules, rosters (data from ESPN, cached)
+    Route::prefix('sports')->name('sports.')->group(function () {
+        $c = \App\Http\Controllers\Frontend\SportsController::class;
+        Route::get('/', [$c, 'hub'])->name('hub');
+        Route::get('/live', [$c, 'live'])->name('live');
+        Route::get('/_debug', [$c, 'debug'])->middleware('auth')->name('debug');
+        Route::get('/{league}/standings', [$c, 'standings'])->name('standings');
+        Route::get('/{league}/schedule', [$c, 'schedule'])->name('schedule');
+        Route::get('/{league}/teams', [$c, 'teams'])->name('teams');
+        Route::get('/{league}/teams/{teamSlug}', [$c, 'team'])->name('team');
+        Route::get('/{league}/match/{slugId}/{tab?}', [$c, 'match'])->name('match');
+        Route::get('/{slug}', [$c, 'show'])->name('show');
+    });
+
     // RSS feed
     Route::get('/feed.xml', [\App\Http\Controllers\Frontend\FeedController::class, 'index'])->name('feed');
 });

@@ -41,6 +41,11 @@ class Kernel extends ConsoleKernel
             ->everyFiveMinutes()
             ->withoutOverlapping(10);
 
+        // --- Sports section: keep today's scoreboards cached so pages load instantly.
+        $schedule->command('sports:warm')
+            ->everyFiveMinutes()
+            ->withoutOverlapping(10);
+
         // --- Google Indexing module -------------------------------------------
         // Runs each site's daily batch once its batch time has passed (the command guards "once per day").
         $schedule->command('google-indexing:tick')

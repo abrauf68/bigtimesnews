@@ -539,6 +539,7 @@
                                     </div>
                                 </li>
                             @endforeach
+                            <li><a href="{{ route('frontend.sports.hub') }}">Live Scores</a></li>
                         </ul>
                     </div>
                 </div>

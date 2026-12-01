@@ -48,6 +48,10 @@ class SitemapController extends Controller
                 'priority' => '0.8',
             ];
 
+            foreach (\App\Services\Sports\SportsRegistry::sitemapEntries() as $sp) {
+                $urls[] = ['loc' => $sp['loc'], 'lastmod' => $sp['lastmod'] ?? now()->toAtomString(), 'changefreq' => $sp['changefreq'], 'priority' => $sp['priority']];
+            }
+
             foreach (\App\Models\Author::where('is_active', 'active')->whereHas('posts', fn ($q) => $q->where('status', 'published'))->get() as $author) {
                 $urls[] = [
                     'loc' => $author->url,
