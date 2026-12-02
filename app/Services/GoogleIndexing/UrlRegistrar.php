@@ -16,6 +16,17 @@ use App\Models\IndexingUrl;
  */
 class UrlRegistrar
 {
+    /**
+     * Pages that must never be tracked here (they are noindex on purpose): live-sports match pages and team pages.
+     * Only the sports hub, each sport, each league and its standings/schedule are meant to be indexed.
+     */
+    public const EXCLUDED = '#/sports/[^/]+/(match|teams)(/|$)#i';
+
+    public static function isExcluded(string $url): bool
+    {
+        return (bool) preg_match(self::EXCLUDED, (string) parse_url($url, PHP_URL_PATH));
+    }
+
     public static function normalize(string $url): ?string
     {
         $url = trim($url);
@@ -54,7 +65,7 @@ class UrlRegistrar
         foreach ($urls as $raw) {
             $seen++;
             $normalized = self::normalize((string) $raw);
-            if ($normalized === null || !$site->ownsUrl($normalized)) {
+            if ($normalized === null || !$site->ownsUrl($normalized) || self::isExcluded($normalized)) {
                 $rejected++;
                 continue;
             }
