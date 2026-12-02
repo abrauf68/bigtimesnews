@@ -39,6 +39,7 @@
 @section('meta_keywords', strtolower($a['name'] . ', ' . $h['name'] . ', ' . $nm . ' live score, ' . $terms['scorecard']))
 @section('og_type', 'article')
 @section('active', $s)
+@section('robots', 'noindex, follow')
 @if ($state === 'in')@section('is_live', '1')@endif
 @if ($h['logo'])@section('og_image', $h['logo'])@endif
 

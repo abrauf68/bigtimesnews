@@ -6,6 +6,7 @@
 @section('meta_description', \Illuminate\Support\Str::limit('Every ' . $league['full'] . ' team with its ' . ($ck ? 'squad' : 'roster') . ', player numbers and positions.', 158, ''))
 @section('meta_keywords', strtolower($nm) . ' teams, ' . strtolower($nm) . ($ck ? ' squads' : ' rosters') . ', ' . strtolower($nm) . ' players')
 @section('active', $s)
+@section('robots', 'noindex, follow')
 
 @section('breadcrumb')<a href="{{ route('frontend.home') }}">Home</a> &rsaquo; <a href="{{ url('/sports') }}">Sports</a> &rsaquo; <a href="{{ url('/sports/' . $s) }}">{{ $nm }}</a> &rsaquo; <span>Teams</span>@endsection
 

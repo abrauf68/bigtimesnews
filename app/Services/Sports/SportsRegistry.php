@@ -126,23 +126,8 @@ class SportsRegistry
         }
         foreach (self::leagues() as $slug => $lg) {
             $rows[] = ['loc' => url('/sports/' . $slug), 'changefreq' => 'hourly', 'priority' => '0.8'];
-            foreach (['schedule', 'teams'] + (($lg['standings'] ?? false) ? [2 => 'standings'] : []) as $sub) {
+            foreach (['schedule'] + (($lg['standings'] ?? false) ? [1 => 'standings'] : []) as $sub) {
                 $rows[] = ['loc' => url("/sports/$slug/$sub"), 'changefreq' => 'daily', 'priority' => '0.6'];
-            }
-        }
-
-        // Team pages and recent/upcoming game pages: only from the cache (the sitemap must never trigger API calls).
-        $espn = app(EspnClient::class);
-        $tz = self::tz();
-        $from = now($tz)->subDays((int) config('sports.days_back', 3))->format('Ymd');
-        $to = now($tz)->addDays((int) config('sports.days_ahead', 7))->format('Ymd');
-        foreach (self::leagues() as $slug => $lg) {
-            foreach (SportsData::teams($espn->cachedTeams($lg)) as $t) {
-                $rows[] = ['loc' => self::teamUrl($slug, $t), 'changefreq' => 'weekly', 'priority' => '0.5'];
-            }
-            foreach (SportsData::events($espn->cachedScoreboard($lg, $from, $to)) as $e) {
-                $done = $e['state'] === 'post';
-                $rows[] = ['loc' => self::matchUrl($slug, $e), 'changefreq' => $done ? 'monthly' : 'hourly', 'priority' => $done ? '0.5' : '0.7', 'lastmod' => $done && $e['date'] ? $e['date']->toAtomString() : null];
             }
         }
 
