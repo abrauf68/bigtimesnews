@@ -83,6 +83,10 @@
             display: block;
         }
     </style>
+    {{-- Google AdSense (not loaded on the live-sports data pages) --}}
+    @unless (request()->is('sports', 'sports/*'))
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4547256874834757" crossorigin="anonymous"></script>
+    @endunless
 </head>
 
 <body class="uni-body panel bg-white text-gray-900 dark:bg-black dark:text-white text-opacity-50 overflow-x-hidden">
