@@ -11,7 +11,7 @@
 return [
     // IndexNow key (8-128 chars, letters/numbers/dash). .env mein INDEXNOW_KEY set karein.
     'indexnow_key' => env('INDEXNOW_KEY', ''),
-
+    
     'name'   => env('SITE_NAME', 'Big Times News'),
     'domain' => env('SITE_DOMAIN', 'BigTimesNews.com'),
 
@@ -40,5 +40,5 @@ return [
     'ai_disclosure' => env('SITE_AI_DISCLOSURE', true),
 
     // Policy dates (sitemap lastmod + page par "Last updated")
-    'policies_updated' => env('SITE_POLICIES_UPDATED', '2026-09-28'),
+    'policies_updated' => env('SITE_POLICIES_UPDATED', '2026-12-14'),
 ];

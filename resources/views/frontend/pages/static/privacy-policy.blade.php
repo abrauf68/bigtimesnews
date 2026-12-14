@@ -62,6 +62,7 @@
     <ul>
         <li><strong>Usage data:</strong> pages viewed, links clicked, referring website, date and time of visit and approximate location derived from your IP address.</li>
         <li><strong>Device data:</strong> IP address, browser type and version, operating system, screen size and language settings.</li>
+        <li><strong>Advertising data:</strong> when ads are shown, our advertising partners (for example Google) may collect your IP address, cookie or device identifiers, browser information and the pages you view, to serve and measure ads.</li>
         <li><strong>Interaction data:</strong> for example, article likes, which are linked to an anonymous session identifier rather than your name.</li>
     </ul>
     <p>We do not knowingly collect sensitive personal data (such as health, religion or political opinions) and ask that you do not include such data in messages or comments.</p>
@@ -85,6 +86,7 @@
         <li><strong>Analytics cookies:</strong> we use Google Analytics to understand how visitors use the Site. Google Analytics collects information such as pages visited and approximate location, and uses cookies to distinguish visitors.</li>
         <li><strong>Advertising cookies:</strong> used by advertising partners to show and measure ads (see the next section).</li>
     </ul>
+    <p><strong>Your consent choices.</strong> If you visit from the European Economic Area, the United Kingdom or Switzerland, we ask for your consent through a consent banner provided by a Google-certified consent management platform before non-essential cookies are used for advertising or measurement. You can change or withdraw your choice at any time using the privacy settings link on the Site (where shown) or by clearing your cookies and revisiting the Site.</p>
     <p>You can control cookies through your browser settings, including blocking or deleting them. Blocking some cookies may affect how parts of the Site work. To opt out of Google Analytics, you can install the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics Opt-out Browser Add-on</a>. Learn more about how Google uses data at <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">policies.google.com/technologies/partner-sites</a>.</p>
 
     <h2 id="advertising">5. Advertising and third-party vendors</h2>
@@ -94,13 +96,20 @@
         <li>You can opt out of personalised advertising by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a>.</li>
         <li>You can also opt out of some third-party vendors' use of cookies for personalised advertising at <a href="https://www.aboutads.info" target="_blank" rel="noopener">aboutads.info</a> or, for European users, <a href="https://www.youronlinechoices.com" target="_blank" rel="noopener">youronlinechoices.com</a>.</li>
     </ul>
-    <p>Advertising partners may collect information such as your IP address, device identifiers and browsing activity under their own privacy policies, which we do not control.</p>
+    <ul>
+        <li>Google's advertising products and partners use cookies, including the DoubleClick cookie, to serve ads. You can learn how Google uses data from sites and apps that use its services at <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">policies.google.com/technologies/partner-sites</a>.</li>
+        <li>You can see the list of Google's ad technology providers at <a href="https://support.google.com/adsense/answer/94149" target="_blank" rel="noopener">support.google.com/adsense/answer/94149</a>.</li>
+        <li>For visitors in the EEA, UK and Switzerland, personalised ads are shown only with your consent; without consent, only non-personalised ads may be shown.</li>
+        <li>Visitors in certain US states can opt out of the sale or sharing of personal data and of targeted advertising by using our consent or privacy settings, by using the opt-out tools above, or by contacting us.</li>
+    </ul>
+    <p>Advertising partners may collect information such as your IP address, device identifiers and browsing activity under their own privacy policies, which we do not control. We do not place advertisements on our live sports score pages.</p>
 
     <h2 id="sharing">6. Who we share data with</h2>
     <p>We do <strong>not</strong> sell your personal information for money. We share data only where necessary with:</p>
     <ul>
         <li><strong>Service providers</strong> that help us run the Site, such as hosting, email delivery, security and analytics providers, who may process data only on our instructions.</li>
         <li><strong>Advertising and analytics partners</strong> such as Google, as described above.</li>
+        <li><strong>Sports data providers.</strong> Live scores, schedules and standings on our sports pages are loaded from third-party data sources. These requests are made by our servers and do not send your personal data to those providers.</li>
         <li><strong>Authorities or advisers</strong> where required by law, court order or to protect our rights, users or the public.</li>
         <li><strong>A successor</strong> in the event of a merger, acquisition or sale of assets, subject to this policy.</li>
     </ul>
