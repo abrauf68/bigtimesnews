@@ -42,10 +42,10 @@
     }
 </script>
 
-<script>
+{{-- <script>
   window.ZentroSettings = { key: "pk_4fbc5ce4a54c7a3558fff697" };
   (function(d,s){var j=d.createElement(s);j.async=1;j.src="https://zentro-api.visagiants.pk/widget/widget.js";d.head.appendChild(j);})(document,"script");
-</script>
+</script> --}}
 
 <script>
 function showCustomToast(type, message) {
