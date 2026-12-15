@@ -20,7 +20,7 @@ class UrlRegistrar
      * Pages that must never be tracked here (they are noindex on purpose): live-sports match pages and team pages.
      * Only the sports hub, each sport, each league and its standings/schedule are meant to be indexed.
      */
-    public const EXCLUDED = '#/sports/[^/]+/(match|teams)(/|$)#i';
+    public const EXCLUDED = '#/sports/(?:[^/]+/(?:match|teams)(?:/|$)|cricket-\d+(?:/|$))#i';
 
     public static function isExcluded(string $url): bool
     {

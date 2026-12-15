@@ -131,17 +131,7 @@ class SportsRegistry
             }
         }
 
-        // Cricket series: only if already cached (the sitemap must never trigger API calls).
-        $cached = \Illuminate\Support\Facades\Cache::get(self::cricketCacheKey());
-        if (is_array($cached)) {
-            foreach (SportsData::cricketSeries($cached) as $s) {
-                $slug = 'cricket-' . $s['id'];
-                $rows[] = ['loc' => url('/sports/' . $slug), 'changefreq' => 'hourly', 'priority' => '0.7'];
-                if ($s['tournament']) {
-                    $rows[] = ['loc' => url("/sports/$slug/standings"), 'changefreq' => 'daily', 'priority' => '0.5'];
-                }
-            }
-        }
+        // Cricket series pages (/sports/cricket-{id}) are deliberately NOT listed: they are many, short-lived and noindex.
 
         return $rows;
     }

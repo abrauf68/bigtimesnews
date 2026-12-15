@@ -15,7 +15,7 @@
 @section('meta_description', \Illuminate\Support\Str::limit('Live ' . $full . ' ' . ($isCk ? 'scorecards, ball-by-ball commentary' : 'scores') . ', ' . ($isCk ? 'fixtures and results' : 'today\'s games, recent results and upcoming schedule') . '. ' . (($league['standings'] ?? false) ? ($isCk ? 'Points table and squads' : 'Standings') . ', ' : '') . strtolower($terms['scorecard']) . ' and ' . strtolower($terms['commentary']) . ' updated every 30 seconds.', 158, ''))
 @section('meta_keywords', strtolower($full) . ' live score, ' . strtolower($full) . ' schedule, ' . strtolower($full) . ($isCk ? ' scorecard, points table' : ' standings'))
 @section('active', $s)
-@if ($single)@section('robots', 'noindex, follow')@endif
+@if ($single || preg_match('/^cricket-\d+$/', $s))@section('robots', 'noindex, follow')@endif
 @if ($liveN > 0)@section('is_live', '1')@endif
 
 @section('breadcrumb')<a href="{{ route('frontend.home') }}">Home</a> &rsaquo; <a href="{{ url('/sports') }}">Sports</a> &rsaquo; <a href="{{ url('/sports/' . $league['sport']) }}">{{ config('sports.sports.' . $league['sport'] . '.name') }}</a> &rsaquo; <span>{{ $full }}</span>@endsection

@@ -8,14 +8,15 @@ use Illuminate\Console\Command;
 class GoogleIndexingPurgeExcluded extends Command
 {
     protected $signature = 'google-indexing:purge-excluded {--dry-run : only count, delete nothing}';
-    protected $description = 'Removes live-sports match/team URLs (noindex pages) from the Google Indexing list.';
+    protected $description = 'Removes live-sports match, team and cricket-series URLs (noindex pages) from the Google Indexing list.';
 
     public function handle(): int
     {
         $query = IndexingUrl::query()->where(function ($q) {
             $q->where('url', 'like', '%/sports/%/match/%')
                 ->orWhere('url', 'like', '%/sports/%/teams/%')
-                ->orWhere('url', 'like', '%/sports/%/teams');
+                ->orWhere('url', 'like', '%/sports/%/teams')
+                ->orWhere('url', 'like', '%/sports/cricket-%');
         });
 
         $count = (clone $query)->count();

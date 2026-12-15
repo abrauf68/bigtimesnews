@@ -6,6 +6,7 @@
 @section('meta_description', \Illuminate\Support\Str::limit('Full ' . $league['full'] . ' schedule with start times in ET, matchups and ' . ($ck ? 'venues' : 'where to watch') . '.', 158, ''))
 @section('meta_keywords', strtolower($nm) . ' schedule, upcoming ' . strtolower($nm) . ($ck ? ' fixtures' : ' games'))
 @section('active', $s)
+@if (preg_match('/^cricket-\d+$/', $s))@section('robots', 'noindex, follow')@endif
 @if ($liveN > 0)@section('is_live', '1')@endif
 
 @section('breadcrumb')<a href="{{ route('frontend.home') }}">Home</a> &rsaquo; <a href="{{ url('/sports') }}">Sports</a> &rsaquo; <a href="{{ url('/sports/' . $s) }}">{{ $nm }}</a> &rsaquo; <span>Schedule</span>@endsection

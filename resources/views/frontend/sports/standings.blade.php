@@ -6,6 +6,7 @@
 @section('meta_description', \Illuminate\Support\Str::limit('Current ' . $league['full'] . ($ck ? ' points table with matches played, wins, losses, points and net run rate.' : ' standings with wins, losses, points and rankings for every team.') . ' Updated automatically.', 158, ''))
 @section('meta_keywords', strtolower($nm) . ($ck ? ' points table, ' . strtolower($nm) . ' standings' : ' standings, ' . strtolower($nm) . ' table, ' . strtolower($nm) . ' rankings'))
 @section('active', $s)
+@if (preg_match('/^cricket-\d+$/', $s))@section('robots', 'noindex, follow')@endif
 
 @section('breadcrumb')<a href="{{ route('frontend.home') }}">Home</a> &rsaquo; <a href="{{ url('/sports') }}">Sports</a> &rsaquo; <a href="{{ url('/sports/' . $s) }}">{{ $nm }}</a> &rsaquo; <span>{{ $ck ? 'Points Table' : 'Standings' }}</span>@endsection
 
