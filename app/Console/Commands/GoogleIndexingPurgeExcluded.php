@@ -3,35 +3,44 @@
 namespace App\Console\Commands;
 
 use App\Models\IndexingUrl;
+use App\Services\GoogleIndexing\UrlRegistrar;
 use Illuminate\Console\Command;
 
 class GoogleIndexingPurgeExcluded extends Command
 {
     protected $signature = 'google-indexing:purge-excluded {--dry-run : only count, delete nothing}';
-    protected $description = 'Removes live-sports match, team and cricket-series URLs (noindex pages) from the Google Indexing list.';
+    protected $description = 'Removes every live-sports URL (path starting with /sports) from the Google Indexing list.';
 
     public function handle(): int
     {
-        $query = IndexingUrl::query()->where(function ($q) {
-            $q->where('url', 'like', '%/sports/%/match/%')
-                ->orWhere('url', 'like', '%/sports/%/teams/%')
-                ->orWhere('url', 'like', '%/sports/%/teams')
-                ->orWhere('url', 'like', '%/sports/cricket-%');
+        $ids = [];
+        $sample = [];
+        IndexingUrl::query()->select(['id', 'url'])->chunkById(500, function ($rows) use (&$ids, &$sample) {
+            foreach ($rows as $row) {
+                if (UrlRegistrar::isExcluded($row->url)) {
+                    $ids[] = $row->id;
+                    if (count($sample) < 8) {
+                        $sample[] = $row->url;
+                    }
+                }
+            }
         });
 
-        $count = (clone $query)->count();
         if ($this->option('dry-run')) {
-            $this->info("{$count} URL(s) would be removed.");
+            $this->info(count($ids) . ' URL(s) would be removed. Examples:');
+            foreach ($sample as $u) {
+                $this->line('  ' . $u);
+            }
 
             return self::SUCCESS;
         }
 
         $removed = 0;
-        (clone $query)->select('id')->chunkById(500, function ($rows) use (&$removed) {
-            $removed += IndexingUrl::whereIn('id', $rows->pluck('id'))->delete();
-        });
+        foreach (array_chunk($ids, 500) as $chunk) {
+            $removed += IndexingUrl::whereIn('id', $chunk)->delete();
+        }
 
-        $this->info("Removed {$removed} URL(s). They cannot be re-added (sitemap, CSV and manual import now skip them).");
+        $this->info("Removed {$removed} URL(s). Sitemap sync, CSV and manual import will skip /sports URLs from now on.");
 
         return self::SUCCESS;
     }

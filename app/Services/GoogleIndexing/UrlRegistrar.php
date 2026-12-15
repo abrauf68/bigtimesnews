@@ -17,10 +17,10 @@ use App\Models\IndexingUrl;
 class UrlRegistrar
 {
     /**
-     * Pages that must never be tracked here (they are noindex on purpose): live-sports match pages and team pages.
-     * Only the sports hub, each sport, each league and its standings/schedule are meant to be indexed.
+     * Live-sports pages (everything under /sports) are never tracked here: this list is for news posts and pages.
+     * (Blog posts such as /news/sports/... are NOT affected: the path must START with /sports.)
      */
-    public const EXCLUDED = '#/sports/(?:[^/]+/(?:match|teams)(?:/|$)|cricket-\d+(?:/|$))#i';
+    public const EXCLUDED = '#^/sports(?:/|$)#i';
 
     public static function isExcluded(string $url): bool
     {
